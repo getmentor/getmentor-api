@@ -65,8 +65,6 @@ type AuthConfig struct {
 	MentorsAPITokenInno string
 	MentorsAPITokenAIKB string
 	InternalMentorsAPI  string
-	MCPAuthToken        string
-	MCPAllowAll         bool
 	RevalidateSecret    string
 	WebhookSecret       string // Optional: Kept for backwards compatibility, no longer required
 }
@@ -180,7 +178,6 @@ func Load() (*Config, error) {
 	v.SetDefault("O11Y_PROFILING_UPLOAD_INTERVAL_SECONDS", 15)
 	v.SetDefault("MENTOR_CACHE_TTL", 600)        // 10 minutes in seconds
 	v.SetDefault("DISABLE_MENTORS_CACHE", false) // Experimental: disable cache
-	v.SetDefault("MCP_ALLOW_ALL", false)
 	v.SetDefault("ANALYTICS_PROVIDER", "")
 	v.SetDefault("ANALYTICS_EVENT_VERSION", defaultEventVersion)
 	v.SetDefault("MIXPANEL_ENABLED", false)
@@ -252,8 +249,6 @@ func Load() (*Config, error) {
 			MentorsAPITokenInno: v.GetString("MENTORS_API_LIST_AUTH_TOKEN_INNO"),
 			MentorsAPITokenAIKB: v.GetString("MENTORS_API_LIST_AUTH_TOKEN_AIKB"),
 			InternalMentorsAPI:  v.GetString("INTERNAL_MENTORS_API"),
-			MCPAuthToken:        v.GetString("MCP_AUTH_TOKEN"),
-			MCPAllowAll:         v.GetBool("MCP_ALLOW_ALL"),
 			RevalidateSecret:    v.GetString("REVALIDATE_SECRET_TOKEN"),
 			WebhookSecret:       v.GetString("WEBHOOK_SECRET"),
 		},
@@ -367,9 +362,6 @@ func (c *Config) validateAuthConfig() error {
 	}
 	if c.Auth.MentorsAPIToken == "" {
 		return fmt.Errorf("MENTORS_API_LIST_AUTH_TOKEN is required")
-	}
-	if c.Auth.MCPAuthToken == "" && !c.Auth.MCPAllowAll {
-		return fmt.Errorf("MCP_AUTH_TOKEN is required")
 	}
 	return nil
 }

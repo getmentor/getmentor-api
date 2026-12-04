@@ -161,7 +161,6 @@ func TestConfig_Validate(t *testing.T) {
 				},
 				Auth: config.AuthConfig{
 					InternalMentorsAPI: "test-token",
-					MCPAuthToken:       "test-mcp-token",
 					MentorsAPIToken:    "public-token",
 					WebhookSecret:      "webhook-secret",
 				},
@@ -187,7 +186,6 @@ func TestConfig_Validate(t *testing.T) {
 					InternalMentorsAPI: "test-token",
 					MentorsAPIToken:    "public-token",
 					WebhookSecret:      "webhook-secret",
-					MCPAuthToken:       "test-mcp-token",
 				},
 				ReCAPTCHA: config.ReCAPTCHAConfig{
 					SecretKey: "recaptcha-secret",
@@ -208,7 +206,6 @@ func TestConfig_Validate(t *testing.T) {
 				},
 				Auth: config.AuthConfig{
 					InternalMentorsAPI: "test-token",
-					MCPAuthToken:       "test-mcp-token",
 					MentorsAPIToken:    "public-token",
 				},
 				Analytics: config.AnalyticsConfig{
@@ -234,7 +231,6 @@ func TestConfig_Validate(t *testing.T) {
 				},
 				Auth: config.AuthConfig{
 					InternalMentorsAPI: "test-token",
-					MCPAuthToken:       "test-mcp-token",
 					MentorsAPIToken:    "public-token",
 				},
 				Analytics: config.AnalyticsConfig{
@@ -263,7 +259,6 @@ func TestConfig_Validate(t *testing.T) {
 				},
 				Auth: config.AuthConfig{
 					InternalMentorsAPI: "test-token",
-					MCPAuthToken:       "test-mcp-token",
 					MentorsAPIToken:    "public-token",
 				},
 				Analytics: config.AnalyticsConfig{
@@ -293,7 +288,6 @@ func TestConfig_Validate(t *testing.T) {
 				},
 				Auth: config.AuthConfig{
 					InternalMentorsAPI: "test-token",
-					MCPAuthToken:       "test-mcp-token",
 					MentorsAPIToken:    "public-token",
 				},
 				Analytics: config.AnalyticsConfig{
@@ -317,7 +311,6 @@ func TestConfig_Validate(t *testing.T) {
 				},
 				Auth: config.AuthConfig{
 					InternalMentorsAPI: "test-token",
-					MCPAuthToken:       "test-mcp-token",
 				},
 			},
 			expectError: true,
@@ -329,27 +322,10 @@ func TestConfig_Validate(t *testing.T) {
 				Database: config.DatabaseConfig{
 					WorkOffline: true,
 				},
-				Auth: config.AuthConfig{
-					MCPAuthToken: "test-mcp-token",
-				},
+				Auth: config.AuthConfig{},
 			},
 			expectError: true,
 			errorMsg:    "INTERNAL_MENTORS_API is required",
-		},
-		{
-			name: "missing MCP auth token",
-			cfg: &config.Config{
-				Database: config.DatabaseConfig{
-					WorkOffline: true,
-				},
-				Auth: config.AuthConfig{
-					InternalMentorsAPI: "test-token",
-					MentorsAPIToken:    "public-token",
-					WebhookSecret:      "webhook-secret",
-				},
-			},
-			expectError: true,
-			errorMsg:    "MCP_AUTH_TOKEN is required",
 		},
 		{
 			name: "profiling enabled without endpoint",
@@ -364,7 +340,6 @@ func TestConfig_Validate(t *testing.T) {
 				},
 				Auth: config.AuthConfig{
 					InternalMentorsAPI: "test-token",
-					MCPAuthToken:       "test-mcp-token",
 					MentorsAPIToken:    "public-token",
 				},
 				ReCAPTCHA: config.ReCAPTCHAConfig{
@@ -390,7 +365,6 @@ func TestConfig_Validate(t *testing.T) {
 				},
 				Auth: config.AuthConfig{
 					InternalMentorsAPI: "test-token",
-					MCPAuthToken:       "test-mcp-token",
 					MentorsAPIToken:    "public-token",
 				},
 				ReCAPTCHA: config.ReCAPTCHAConfig{
@@ -427,9 +401,7 @@ func TestLoad_WithDefaults(t *testing.T) {
 	os.Setenv("INTERNAL_MENTORS_API", "test-token")
 	os.Setenv("MENTORS_API_LIST_AUTH_TOKEN", "public-token")
 	os.Setenv("WEBHOOK_SECRET", "webhook-secret")
-	os.Setenv("MCP_AUTH_TOKEN", "mcp-token")
 	os.Setenv("RECAPTCHA_V2_SECRET_KEY", "recaptcha-secret")
-	os.Setenv("MCP_AUTH_TOKEN", "test-mcp-token")
 
 	cfg, err := config.Load()
 
@@ -461,7 +433,6 @@ func TestLoad_WithEnvironmentVariables(t *testing.T) {
 	os.Setenv("DB_WORK_OFFLINE", "false")
 	os.Setenv("DATABASE_URL", "pg://test.db")
 	os.Setenv("INTERNAL_MENTORS_API", "internal-token-789")
-	os.Setenv("MCP_AUTH_TOKEN", "mcp-token-xyz")
 	os.Setenv("WEBHOOK_SECRET", "webhook-secret")
 	os.Setenv("MENTORS_API_LIST_AUTH_TOKEN", "token1")
 	os.Setenv("MENTORS_API_LIST_AUTH_TOKEN_INNO", "token2")
@@ -486,7 +457,6 @@ func TestLoad_WithEnvironmentVariables(t *testing.T) {
 	assert.Equal(t, "development", cfg.Server.AppEnv)
 	assert.Equal(t, "debug", cfg.Logging.Level)
 	assert.Equal(t, "internal-token-789", cfg.Auth.InternalMentorsAPI)
-	assert.Equal(t, "mcp-token-xyz", cfg.Auth.MCPAuthToken)
 	assert.Equal(t, "token1", cfg.Auth.MentorsAPIToken)
 	assert.Equal(t, "token2", cfg.Auth.MentorsAPITokenInno)
 	assert.Equal(t, "token3", cfg.Auth.MentorsAPITokenAIKB)
@@ -522,7 +492,6 @@ func TestLoad_MenteeLoginEmailTriggerURL(t *testing.T) {
 	t.Setenv("INTERNAL_MENTORS_API", "test-token")
 	t.Setenv("MENTORS_API_LIST_AUTH_TOKEN", "public-token")
 	t.Setenv("WEBHOOK_SECRET", "webhook-secret")
-	t.Setenv("MCP_AUTH_TOKEN", "mcp-token")
 	t.Setenv("RECAPTCHA_V2_SECRET_KEY", "recaptcha-secret")
 
 	t.Run("derived from the mentor login function URL", func(t *testing.T) {

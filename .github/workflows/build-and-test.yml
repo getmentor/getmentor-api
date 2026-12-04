@@ -81,7 +81,6 @@ jobs:
         run: |
           docker run -d --name test-container \
             -e INTERNAL_MENTORS_API=test-token \
-            -e MCP_AUTH_TOKEN=test-mcp-token \
             -e MENTORS_API_LIST_AUTH_TOKEN=test-token-1 \
             -e MENTORS_API_LIST_AUTH_TOKEN_INNO=test-token-2 \
             -e MENTORS_API_LIST_AUTH_TOKEN_AIKB=test-token-3 \
